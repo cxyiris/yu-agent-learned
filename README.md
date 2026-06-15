@@ -51,15 +51,6 @@ Yu AI Agent 是一个用于学习和实践 AI Agent 的全栈项目。后端基�
 - 有 RAG、会话、流式响应、执行过程可视化。
 - 有示例配置、README、隐私隔离和基础构建验证。
 
-仍建议继续完善：
-
-- 将前端 `localStorage` 会话升级为数据库持久化。
-- 为 `TerminalOperationTool`、`FileOperationTool` 等高风险工具增加权限开关和执行确认。
-- 增加 RAG 文档管理页面，支持上传、删除、重建索引。
-- 增加文件结果管理页面，集中展示生成的 PDF 和下载资源。
-- 扩展 Docker Compose 配置，继续完善 MCP、Ollama 等更多服务的一键启动。
-- 增加 GitHub Actions，自动执行后端编译、前端构建和密钥扫描。
-- 增加更完整的单元测试、集成测试和外部 API mock。
 
 ## 技术栈
 
