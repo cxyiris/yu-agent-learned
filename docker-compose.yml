@@ -1,0 +1,66 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: yu-ai-agent-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-yu_ai_agent}
+      POSTGRES_USER: ${POSTGRES_USER:-yu_ai_agent}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-yu_ai_agent_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-yu_ai_agent} -d ${POSTGRES_DB:-yu_ai_agent}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: yu-ai-agent-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY}
+      SEARCH_API_KEY: ${SEARCH_API_KEY}
+      PEXELS_API_KEY: ${PEXELS_API_KEY}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-yu_ai_agent}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-yu_ai_agent}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-yu_ai_agent_password}
+    ports:
+      - "${BACKEND_PORT:-8123}:8123"
+    volumes:
+      - app_tmp:/app/tmp
+
+  frontend:
+    build:
+      context: ./yu-ai-agent-frontend
+      dockerfile: Dockerfile
+    container_name: yu-ai-agent-frontend
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+
+  image-search-mcp:
+    build:
+      context: ./yu-image-search-mcp
+      dockerfile: Dockerfile
+    container_name: yu-image-search-mcp
+    profiles:
+      - mcp
+    environment:
+      SPRING_PROFILES_ACTIVE: sse
+      PEXELS_API_KEY: ${PEXELS_API_KEY}
+      max-photo: ${MAX_PHOTO:-3}
+    ports:
+      - "${IMAGE_MCP_PORT:-8127}:8127"
+
+volumes:
+  postgres_data:
+  app_tmp:

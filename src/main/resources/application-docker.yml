@@ -1,0 +1,28 @@
+spring:
+  ai:
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:}
+      chat:
+        options:
+          model: qwen-plus
+    vectorstore:
+      pgvector:
+        index-type: HNSW
+        dimensions: 1536
+        distance-type: COSINE_DISTANCE
+        max-document-batch-size: 10000
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres:5432/yu_ai_agent}
+    username: ${SPRING_DATASOURCE_USERNAME:yu_ai_agent}
+    password: ${SPRING_DATASOURCE_PASSWORD:yu_ai_agent_password}
+  sql:
+    init:
+      mode: never
+
+search-api:
+  api-key: ${SEARCH_API_KEY:}
+
+pexels:
+  api-key: ${PEXELS_API_KEY:}

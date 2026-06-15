@@ -1,0 +1,13 @@
+.git
+.idea
+.vscode
+target
+tmp
+*.log
+.env
+application-local.yml
+mcp-servers.json
+yu-ai-agent-frontend/node_modules
+yu-ai-agent-frontend/dist
+yu-image-search-mcp/target
+**/.DS_Store
